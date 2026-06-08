@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-rose-brand: var(--rose-brand);
+  --color-lilac-brand: var(--lilac-brand);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #0A0A0F;
+  --foreground: #FAFAFA;
+  --card: #13131A;
+  --card-foreground: #FAFAFA;
+  --popover: #13131A;
+  --popover-foreground: #FAFAFA;
+  --primary: #F4A7B9;
+  --primary-foreground: #0A0A0F;
+  --secondary: #C8A4D4;
+  --secondary-foreground: #0A0A0F;
+  --muted: #1C1C26;
+  --muted-foreground: #8A8A9E;
+  --accent: #1C1C26;
+  --accent-foreground: #FAFAFA;
+  --destructive: #EB5757;
+  --border: #2A2A38;
+  --input: #1C1C26;
+  --ring: #F4A7B9;
+  --rose-brand: #F4A7B9;
+  --lilac-brand: #C8A4D4;
+  --surface: #13131A;
+  --surface-2: #1C1C26;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  ::selection {
+    background: rgba(244, 167, 185, 0.3);
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0A0F;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A38;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #F4A7B9;
+  }
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(244, 167, 185, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #F4A7B9 0%, #C8A4D4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #1C1C26 25%, #2A2A38 50%, #1C1C26 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* Pulse rose */
+@keyframes pulseRose {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 167, 185, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(244, 167, 185, 0); }
+}
+.pulse-rose {
+  animation: pulseRose 2s infinite;
+}
+
+/* Neural grid background */
+.neural-bg {
+  background-image: 
+    linear-gradient(rgba(244,167,185,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244,167,185,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
